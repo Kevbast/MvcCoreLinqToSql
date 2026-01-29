@@ -1,0 +1,23 @@
+﻿@model Empleado
+<h1>EMPLEADOS CON CONSULTA LINQ</h1>
+<li class="nav-item">
+    <a asp-controller="Empleados" asp-action="Index" class="nav-link text-dark">Volver a empleados</a>
+</li>
+<br />
+<table class="table table-dark">
+    <thead>
+        <tr>
+            <th>Apellido</th>
+            <th>Oficio</th>
+            <th>Salario</th>
+        </tr>
+    </thead>
+    <tbody>
+
+            <tr>
+                <td>@Model.Apellido</td>
+                <td>@Model.Oficio</td>
+                <td>@Model.Salario</td>
+            </tr>
+    </tbody>
+</table>

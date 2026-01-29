@@ -1,0 +1,26 @@
+﻿@model List<Empleado>
+<h1>EMPLEADOS CON CONSULTA LINQ</h1>
+<table class="table table-bordered table-striped">
+   <thead>
+        <tr>
+            <th>Apellido</th>
+            <th>Oficio</th>
+            <th>Salario</th>
+            <th></th>
+        </tr>
+   </thead>
+   <tbody>
+
+        @foreach (Empleado emp in Model)
+        {
+            <tr>
+                <td>@emp.Apellido</td>
+                <td>@emp.Oficio</td>
+                <td>@emp.Salario</td>
+                <td>
+                    @Html.ActionLink("Detalles emp", "DetailsEmpleado", "Empleados", new { idEmpleado = emp.IdEmpleado }, new { @class = "btn btn-success" })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
