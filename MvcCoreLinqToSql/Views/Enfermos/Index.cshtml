@@ -1,0 +1,30 @@
+﻿@model List<Enfermos>
+
+<h1 style="color:blueviolet">LISTA DE TODOS LOS ENFERMOS</h1>
+<table class="table">
+    <thead class="thead-dark">
+        <tr>
+            <th>INSCRIPION</th>
+            <th>APELLIDO</th>
+            <th>DIRECCION</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        @foreach (Enfermos enfermos in Model)
+        {
+            <tr>
+                <td>@enfermos.Inscripcion</td>
+                <td>@enfermos.Apellido</td>
+                <td>@enfermos.Direccion</td>
+                <td>
+                    @* otra forma para el link *@
+                    <a asp-controller ="Enfermos"   asp-action="DetailsEnfermo"    asp-route-inscripcion="@enfermos.Inscripcion" class="btn btn-success" >Ver detalles</a>
+                    @Html.ActionLink("Delete Enfermo", "DeleteEnfermo", "Enfermos", new { inscripcion = enfermos.Inscripcion }, new { @class = "btn btn-danger" })
+                </td>
+            </tr>
+        }
+
+    </tbody>
+</table>

@@ -1,0 +1,29 @@
+﻿@model Enfermos
+
+<h1 style="color:blueviolet">ENFERMO</h1>
+<a asp-controller="Enfermos" asp-action="Index" class="btn btn-dark">Volver a la tabla </a>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>INSCRIPION</th>
+            <th>APELLIDO</th>
+            <th>DIRECCION</th>
+            <th>FechaNacimiento</th>
+            <th>Genero</th>
+            <th>Nss</th>
+        </tr>
+    </thead>
+    <tbody>
+
+
+            <tr>
+                <td>@Model.Inscripcion</td>
+                <td>@Model.Apellido</td>
+                <td>@Model.Direccion</td>
+                <td>@Model.FechaNacimiento</td>
+                <td>@Model.Genero</td>
+                <td>@Model.Nss</td>
+            </tr>
+        
+    </tbody>
+</table>

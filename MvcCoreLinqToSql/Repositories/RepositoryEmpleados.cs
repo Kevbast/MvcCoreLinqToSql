@@ -1,6 +1,7 @@
 ﻿using Microsoft.Data.SqlClient;
 using MvcCoreLinqToSql.Models;
 using System.Data;
+using System.Security.Cryptography;
 
 namespace MvcCoreLinqToSql.Repositories
 {
@@ -68,6 +69,107 @@ namespace MvcCoreLinqToSql.Repositories
 
             return empleado;
         }
+
+        public List<Empleado> GetEmpleadosOficioSalario(string oficio,int salario)
+        {
+            var consulta = from datos in this.tablaEmpleados.AsEnumerable()
+                           where datos.Field<string>("OFICIO") == oficio && datos.Field<int>("SALARIO") >= salario
+                           select datos;
+            //comprobamos si la consuta devuelve algo
+            if (consulta.Count() == 0)
+            {
+                //siempre devolvemos null
+                return null;
+            }
+            else
+            {
+            //Extraemos los datos
+                List<Empleado> empleados = new List<Empleado>();
+                foreach (var row in consulta)
+                {
+                    Empleado emp = new Empleado
+                    { //otra forma de añadirlos
+                        IdEmpleado = row.Field<int>("EMP_NO"),
+                        Apellido = row.Field<string>("APELLIDO"),
+                        Oficio = row.Field<string>("OFICIO"),
+                        Salario = row.Field<int>("SALARIO"),
+                        IdDepartamento = row.Field<int>("DEPT_NO"),
+
+                    };
+                    empleados.Add(emp);
+
+                }//fin foreach
+
+                return empleados;
+            }
+                
+
+        }//final getEmpleados
+
+        public ResumenEmpleados GetEmpleadosOficio(string oficio)//DEVOLVEMOS UN RESUMEN DE LOS EMPLEADOS
+        {
+            //Consulta 
+            var consulta = from datos in this.tablaEmpleados.AsEnumerable()
+                           where datos.Field<string>("OFICIO") == oficio
+                           select datos;
+            
+
+
+            if (consulta.Count() == 0)
+            {
+                //HAREMOS QUE DEVUELVA DATOS NEUTROS
+                //Creamos nuestro resumen empleados
+                ResumenEmpleados model = new ResumenEmpleados();
+                model.Personas = 0;
+                model.MaximoSalario = 0;
+                model.MediaSalarial = 0;
+                model.Empleados = null;//los empleados de la consulta
+                return model;
+            }
+            else
+            {
+                //QUIERO ORDENAR LAS PERSONAS POR SU SALARIO
+
+                //Filtramos por filas,puesto q es lo que nos da la consulta
+                consulta.OrderBy(p => p.Field<int>("SALARIO"));
+                int personas = consulta.Count();
+                int maximo = consulta.Max(x=>x.Field<int>("SALARIO"));//SE LO TENEMOS QUE INDICAR CON LAMBDA
+                double media = consulta.Average(x => x.Field<int>("SALARIO"));
+                //cogemos una coleecion de empleado
+                List<Empleado> empleados = new List<Empleado>();
+
+                foreach (var row in consulta)
+                {
+                    Empleado emp = new Empleado { 
+                    IdEmpleado=row.Field<int>("EMP_NO"),
+                    Apellido=row.Field<string>("APELLIDO"),
+                    Oficio=row.Field<string>("OFICIO"),
+                    Salario=row.Field<int>("SALARIO"),
+                    IdDepartamento=row.Field<int>("DEPT_NO"),
+                    };
+                    empleados.Add(emp);
+                }
+                //Creamos nuestro resumen empleados
+                ResumenEmpleados model = new ResumenEmpleados();
+                model.Personas = personas;
+                model.MaximoSalario = maximo;
+                model.MediaSalarial = media;
+                model.Empleados = empleados;//los empleados de la consulta
+                return model;
+
+            }
+
+        }
+
+        public List<string> GetOficios()
+        {
+            var consulta = (from datos in tablaEmpleados.AsEnumerable()
+                           select datos.Field<string>("OFICIO")).Distinct();//se aplica en la consulta el filtro
+            //AHORA MISMO YA TENEMOS LO QUE NECESITAMOS,UN CONJUNTO DE STRING
+            //LA NORMA SUELE SER DEVOLVER LA COLECCIÓN GENERICA List<t>
+            return consulta.ToList();
+        }
+
 
 
     }
